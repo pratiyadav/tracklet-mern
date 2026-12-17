@@ -1,0 +1,18 @@
+{
+  "name": "tracklet-mern",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A focused job application tracker built with the MERN stack",
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "build": "npm run build --prefix client",
+    "format": "prettier --write \"client/src/**/*.{js,jsx,css}\" \"server/src/**/*.js\" \"client/test/**/*.js\" \"server/test/**/*.js\" README.md",
+    "format:check": "prettier --check \"client/src/**/*.{js,jsx,css}\" \"server/src/**/*.js\" \"client/test/**/*.js\" \"server/test/**/*.js\" README.md"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.3"
+  }
+}
