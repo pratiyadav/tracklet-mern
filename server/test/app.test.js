@@ -16,6 +16,12 @@ after(async () => {
   await mongo?.stop();
 });
 
+test('reports a healthy database connection', async () => {
+  const response = await request(app).get('/api/health');
+  assert.equal(response.status, 200);
+  assert.deepEqual(response.body, { status: 'ok' });
+});
+
 test('create, list, update and delete an application', async () => {
   const created = await request(app).post('/api/applications').send({
     company: 'Acme',
@@ -50,12 +56,14 @@ test('rejects invalid input and keeps the database unchanged', async () => {
   const invalid = await request(app).post('/api/applications').send({
     company: ' ',
     role: 'Engineer',
+    status: 'Unknown',
     jobUrl: 'javascript:alert(1)',
     dueDate: '2026-02-30',
     extra: 'nope',
   });
   assert.equal(invalid.status, 400);
   assert.ok(invalid.body.details.company);
+  assert.ok(invalid.body.details.status);
   assert.ok(invalid.body.details.jobUrl);
   assert.ok(invalid.body.details.dueDate);
   assert.ok(invalid.body.details.extra);

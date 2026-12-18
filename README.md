@@ -92,7 +92,7 @@ npm test
 npm run build
 ```
 
-The backend tests cover create, list/search/filter, update, delete, database persistence, invalid input, and missing records. They use MongoDB Memory Server and may download a MongoDB binary on first run. The frontend tests cover filtering and date formatting. The production build verifies that the React app bundles cleanly.
+The backend tests cover database health, create, list/search/filter, update, delete, database persistence, invalid input, and missing records. They use MongoDB Memory Server and may download a MongoDB binary on first run. The frontend tests cover filtering and date formatting. The production build verifies that the React app bundles cleanly.
 
 ## Demonstration
 
@@ -102,7 +102,16 @@ The screenshot uses the temporary demo database. The live workflow was checked i
 
 ## AI development experience: Code0
 
-Code0 is the required VS Code extension for this assessment. Activity notes will be added here after each action has been performed and independently checked. Installing the extension alone is not counted as development usage.
+I used Code0 v2.3.4 in VS Code after indexing the committed repository. Its local index reported 25 files and five Express routes. These are the activities I completed with the extension:
+
+| Activity                   | How Code0 helped                                                                                                                                       | Independent check and outcome                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Database model review      | The Files view located `server/src/models/Application.js` under the API source tree.                                                                   | I read the Mongoose schema and ran the create/update/delete integration test against MongoDB Memory Server. The model supported the intended fields and writes.              |
+| API flow and test coverage | The Functions view showed five Express routes and traced the API source through validation and the model. Seeing `/api/health` exposed a missing test. | I read its handler, added a health-response test and an invalid-status assertion, then reran the backend suite. All four test groups passed.                                 |
+| Module dependency review   | The Graph view showed the dependency from `server/src` to `server/src/models`.                                                                         | I checked the imports in `app.js` and `validation.js`, then verified database operations through Supertest. The route, validation, and model boundaries matched the diagram. |
+| Git review                 | Git Tree showed `main` tracking `origin/main`, a clean working tree, and the application and README commits.                                           | I checked `git status` and `git ls-remote` directly. The public repository's `main` branch matched the local commit.                                                         |
+
+I also tried a Code0 chat review of API validation. Its OpenRouter provider was not connected, so it returned no review; none of the findings above are attributed to that failed chat.
 
 ## Known limitations
 
