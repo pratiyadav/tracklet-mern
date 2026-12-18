@@ -37,7 +37,7 @@ The browser calls `/api/applications`; Vite proxies `/api` to the Express server
 Prerequisites: **Node.js 22+**, npm, and MongoDB 8 (local, Docker, or a MongoDB Atlas connection).
 
 ```bash
-git clone <your-public-repository-url>
+git clone https://github.com/pratiyadav/tracklet-mern.git
 cd tracklet-mern
 npm install
 npm run install:all
